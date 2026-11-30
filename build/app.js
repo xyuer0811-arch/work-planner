@@ -2402,6 +2402,13 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
         '<br><span class="wk-date">' + ds.slice(5) + (isPast ? ' ·已过' : '') + '</span></th>';
     }).join('');
 
+    function weekEntry(item, source, start, end, color) {
+      return '<button type="button" class="week-entry" data-edit-kind="' + source + '" data-edit-id="' + esc(item.id) +
+        '" style="border-inline-start:4px ' + (item.urgency === 'urgent' ? 'solid ' : 'dashed ') + color + '">' +
+        '<small>' + esc(start || '未定时') + (end ? ' – ' + esc(end) : '') + '</small><strong>' + esc(item.title) +
+        '</strong><small>' + esc(item.kind || '其他') + ' · 编辑</small></button>';
+    }
+    var agenda = Object.create(null);
     var rows = SLOT_ORDER.map(function (slot) {
       var cells = dates.map(function (ds) {
         var dObj = new Date(ds.split('-')[0], +ds.split('-')[1] - 1, +ds.split('-')[2]);
@@ -2412,20 +2419,16 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
           var tip = routineModeLabel(c.mode) + ' · ' + (c.start || '') + (c.end ? '-' + c.end : '') + (c.place ? ' · ' + c.place : '');
           var kind = c.kind || '课程';
           var col = typeColor(kind);
-          return '<div class="wk-chip class" title="' + esc(tip) + '" style="background:' + softBg(col) + ';color:' + col + ';border:1px dashed ' + col + '">' +
-            '<span class="wk-k">' + esc(kind) + '</span> ' + esc(c.title) +
-            (c.start ? '<span class="wk-time">' + esc(c.start) + '</span>' : '') + '</div>';
+          return weekEntry(c, 'delClass', c.start, c.end, col);
         }).join('');
         var planItems = state.schedule.events.filter(function (e) {
           return isPlanEvent(e) && e.date === ds && slotFromTime(e.time || '09:00') === slot;
         }).map(function (e) {
           var col = typeColor(e.kind || '其他');
           var border = e.urgency === 'urgent' ? ('2px solid ' + col) : ('2px dashed ' + col);
-          return '<div class="wk-chip plan" style="background:' + softBg(col) + ';color:' + col + ';border:' + border + '">' +
-            '<span class="wk-k">' + esc(e.kind || '计划') + '</span> ' + esc(e.title) +
-            (e.time ? '<span class="wk-time">' + esc(e.time) + '</span>' : '') +
-            '<button type="button" class="wk-x" onclick="event.stopPropagation();App.delEvent(\'' + e.id + '\')">×</button></div>';
+          return weekEntry(e, 'delEvent', e.time, e.endTime, col);
         }).join('');
+        agenda[ds] = (agenda[ds] || '') + classItems + planItems;
         return '<td class="' + (ds === today ? 'is-today' : '') + (ds < today ? ' is-past' : '') + '"><div class="wk-cell">' +
           (classItems + planItems || '<span class="wk-empty">·</span>') + '</div></td>';
       }).join('');
@@ -2447,23 +2450,28 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
     return '<div class="week-wrap">' +
       '<div class="cal-toolbar week-toolbar">' +
       '<button type="button" class="btn-ghost" onclick="App.shiftWeek(-1)">‹ 上周</button>' +
-      '<div class="cal-head">本周 ' + allDates[0].slice(5) + ' ～ ' + allDates[6].slice(5) + '</div>' +
-      '<button type="button" class="btn-ghost" onclick="App.shiftWeek(1)">下周 ›</button></div>' +
+      '<div class="cal-head">' + allDates[0].slice(5) + ' ～ ' + allDates[6].slice(5) + '</div>' +
+      '<button type="button" class="btn-ghost" onclick="App.shiftWeek(1)">下周 ›</button><button type="button" onclick="App.jumpWeekToday()">回到本周</button></div>' +
       '<div class="week-view-bar">' +
       '<label class="week-days-pick">显示 <select id="week-days" class="input" onchange="App.setWeekDays(this.value)">' + dayOpts + '</select></label>' +
       '<span class="muted week-tip">' + tipBits.join(' · ') + '</span></div>' +
       '<div class="week-scroll card">' +
       '<table class="week-table" style="min-width:' + (120 + dates.length * 100) + 'px"><thead><tr>' + head + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
 
-      '<section class="card week-add">' +
+      '<div class="week-agenda">' + dates.map(function (ds) {
+        return '<section><h3>' + (ds === today ? '今天 · ' : '') + esc(ds.slice(5)) + ' 周' +
+          WEEKDAYS[new Date(ds + 'T12:00:00').getDay()] + '</h3>' + (agenda[ds] || '<small>暂无安排</small>') + '</section>';
+      }).join('') + '</div>' +
+      '<section class="card week-add">'  +
       '<h3>添加周计划</h3>' +
       '<div class="form-row">' +
       '<select id="wp-date" class="input">' + dates.map(function (ds) {
         var d = new Date(ds.split('-')[0], +ds.split('-')[1] - 1, +ds.split('-')[2]);
         return '<option value="' + ds + '"' + (ds === today ? ' selected' : '') + '>周' + WEEKDAYS[d.getDay()] + ' ' + ds + (ds < today ? ' ·已过' : '') + '</option>';
       }).join('') + '</select>' +
-      '<select id="wp-slot" class="input">' +
+      '<select aria-label="快捷时段" id="wp-slot" class="input" onchange="App.applyWeekSlot(this.value)">' +
       '<option value="am">上午</option><option value="noon">中午</option><option value="pm">晚上</option></select>' +
+      '<label>开始 <input id="wp-time" type="time" value="' + slotDefaultTime('am') + '"></label><label>结束 <input id="wp-end" type="time"></label>' +
       '<select id="wp-kind" class="input">' + typeOptsWeek + '</select>' +
       '<select id="wp-urgency" class="input">' +
       '<option value="normal">普通</option><option value="urgent">紧急</option></select>' +
@@ -5128,6 +5136,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
       state.schedule.todos = state.schedule.todos.filter(function (t) { return t.id !== id; });
       save(); render();
     },
+    jumpWeekToday: function () { state._weekKey = mondayOf(todayStr()); save(); render(); },
     shiftWeek: function (delta) {
       var cur = state._weekKey || mondayOf(todayStr());
       var p = cur.split('-');
@@ -5141,18 +5150,20 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
       state._weekDays = Math.max(1, parseInt(n, 10) || 1);
       save(); render();
     },
+    applyWeekSlot: function (slot) { document.getElementById('wp-time').value = slotDefaultTime(slot); },
     addWeekPlan: function () {
       var title = (document.getElementById('wp-title').value || '').trim();
       if (!title) { flash('请填写计划内容'); return; }
-      var slot = document.getElementById('wp-slot').value || 'am';
+      var start = document.getElementById('wp-time').value, end = document.getElementById('wp-end').value;
+      if (!start || (end && end <= start)) { flash('请选择开始时间，结束时间须晚于开始时间'); return; }
       var kind = document.getElementById('wp-kind').value || '其他';
       var urgency = document.getElementById('wp-urgency').value === 'urgent' ? 'urgent' : 'normal';
       state.schedule.events.push({
         id: uid(),
         title: title,
         date: document.getElementById('wp-date').value || todayStr(),
-        time: slotDefaultTime(slot),
-        endTime: '',
+        time: start,
+        endTime: end,
         type: 'event',
         kind: kind,
         urgency: urgency,
@@ -6959,6 +6970,9 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
   })();
 
   function attachScheduleEditors() {
+    document.querySelectorAll('[data-edit-kind]').forEach(function (button) {
+      button.onclick = function () { App.editScheduleRecord(button.dataset.editKind, button.dataset.editId); };
+    });
     document.querySelectorAll('#page button[onclick]').forEach(function (button) {
       var match = button.getAttribute('onclick').match(/App\.(delEvent|delClass|delTodo)\('([^']+)'\)/);
       if (!match) return;

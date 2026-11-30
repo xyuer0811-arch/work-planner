@@ -3242,6 +3242,21 @@
     .todo-wrap summary,.week-add summary {cursor:pointer;font-weight:700;padding:6px 0;}
     .todo-body {min-width:0;overflow-wrap:anywhere;} .todo-item {align-items:center;}
     @media(max-width:600px){.todo-matrix {grid-template-columns:minmax(0,1fr);gap:8px;} .todo-hint{margin-bottom:4px;}}
+
+    .week-agenda {display:none}
+    #page button.week-entry[data-edit-kind]:not(.tab):not(.nav-item):not(.food-btn):not(.agg-card):not(.scrap-check):not(.focus-action) {display:grid;gap:2px;text-align:left;justify-content:stretch;width:100%;margin:2px 0;background:#fffaf2;color:#523d38;overflow-wrap:anywhere;padding:8px;}
+    .week-entry small {font-weight:500;color:#735b53}
+    .week-toolbar {flex-wrap:wrap}
+    #schedule-editor {max-width:calc(100vw - 24px);max-height:85dvh;overflow:auto;box-sizing:border-box;}
+    .schedule-editor-fields label,.schedule-editor-fields input,.schedule-editor-fields select {min-width:0;max-width:100%;box-sizing:border-box;}
+    .schedule-editor-actions {position:sticky;bottom:0;background:var(--panel);padding:8px 0;}
+    @media(max-width:680px){
+      .week-agenda{display:grid;gap:8px}.week-agenda section{background:var(--panel);border:1px solid var(--line);padding:10px;border-radius:12px;}
+      #page .week-agenda h3{margin:0 0 5px}.week-agenda small{color:#735b53}.week-wrap .week-scroll{display:none;}
+      .week-toolbar .cal-head{order:-1;flex-basis:100%;text-align:center;}
+      #schedule-editor .schedule-editor-fields{grid-template-columns:minmax(0,1fr)}
+      .week-add .form-row>*{max-width:100%;min-width:0}
+    }
   </style>
 </head>
 <body>
