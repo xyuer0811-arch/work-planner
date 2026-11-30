@@ -3227,6 +3227,21 @@
     .focus-feedback { color:#78255f; font-weight:700; }
     .focus-feedback:not(:empty) { padding:6px 0; }
     @media(max-width:610px) { .focus-grid { grid-template-columns:minmax(0,1fr); } .focus-board { gap:12px; } }
+
+    :root {--bg:#fff8ea;--panel:#fffaf1;--ink:#493b37;--muted:#76635d;--accent:#a35369;--accent2:#f2b8bf;--line:#eadbce;--soft:#fff1cc;--ok:#97674b;}
+    html:not(.focus-mode) body {background:linear-gradient(145deg,#fff9ed,#fff3d9 52%,#ffedf0);}
+    #nav {background:#fff9ed;} .nav-item.active,.sched-pin.active {background:#ffe1e5;color:#743e50;}
+    .home-page {--panel:#fffaf1;--line:#eadbce;--soft:#fff1cc;}
+    .home-focus-entry,.sched-sticky {background:#fff7e8;color:#554239;border-color:#ead9c5;}
+    .home-focus-entry .focus-link {background:#994f64;} .home-focus-entry small {color:#765e53;}
+    .sched-pin-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;}
+    #page .sched-pin {min-width:0;padding:8px 2px;white-space:nowrap;font-size:clamp(11px,2.8vw,14px);}
+    .todo-quad {min-height:0;padding:12px;} .todo-quad.q-do {background:#ffe9ed;border-color:#ebc4cc;}
+    .todo-quad.q-plan {background:#fff1c8;border-color:#e9d59e;} .todo-quad.q-delegate {background:#ffecdc;border-color:#ebccb6;}
+    .todo-quad.q-later {background:#fcf6e9;border-color:#e5d9bf;} .todo-quad h4 small {color:var(--muted);}
+    .todo-wrap summary,.week-add summary {cursor:pointer;font-weight:700;padding:6px 0;}
+    .todo-body {min-width:0;overflow-wrap:anywhere;} .todo-item {align-items:center;}
+    @media(max-width:600px){.todo-matrix {grid-template-columns:minmax(0,1fr);gap:8px;} .todo-hint{margin-bottom:4px;}}
   </style>
 </head>
 <body>
@@ -3234,133 +3249,67 @@
     <nav id="nav">
       <button class="nav-item active" data-mod="home" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#6ec4b8"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#6ec4b8"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#5ab0a4" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#3a6860"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f4aebc"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">桌面</span>
       </button>
       <button class="nav-item" data-mod="schedule" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#f0b8a8"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#f0b8a8"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#d89888" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#6a4840"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f3cc80"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">日程</span>
       </button>
       <button class="nav-item" data-mod="money" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#a8d8c0"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#a8d8c0"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#88b8a0" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#3a5848"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f8bda0"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">记账</span>
       </button>
       <button class="nav-item" data-mod="shopping" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#e8c8a0"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#e8c8a0"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#c8a880" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#605040"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f4aebc"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">购物</span>
       </button>
       <button class="nav-item" data-mod="health" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#98c8e8"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#98c8e8"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#78a8c8" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#3a5060"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f3cc80"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">健康</span>
       </button>
       <button class="nav-item" data-mod="hobby" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#e8d898"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#e8d898"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#c8b878" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#605838"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f8bda0"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">兴趣</span>
       </button>
       <button class="nav-item" data-mod="study" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#e8a8b0"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#e8a8b0"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#c88890" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#604048"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f4aebc"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">学习</span>
       </button>
       <button class="nav-item" data-mod="work" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#a8c8a0"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#a8c8a0"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#88a880" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#405040"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f3cc80"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">工作</span>
       </button>
       <button class="nav-item" data-mod="lang" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#e8a090"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#e8a090"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#c88070" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#604038"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f8bda0"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">外语</span>
       </button>
       <button class="nav-item" data-mod="xuegong" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#b8c0d0"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#b8c0d0"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#98a0b0" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#404858"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f4aebc"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">学工</span>
       </button>
       <button class="nav-item" data-mod="settings" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#b0aaa0"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#b0aaa0"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#908880" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#484440"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f3cc80"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">设置</span>
       </button>

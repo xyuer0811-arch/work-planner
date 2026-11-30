@@ -3227,6 +3227,20 @@
     .focus-feedback { color:#78255f; font-weight:700; }
     .focus-feedback:not(:empty) { padding:6px 0; }
     @media(max-width:610px) { .focus-grid { grid-template-columns:minmax(0,1fr); } .focus-board { gap:12px; } }
+    :root {--bg:#fff8ea;--panel:#fffaf1;--ink:#493b37;--muted:#76635d;--accent:#a35369;--accent2:#f2b8bf;--line:#eadbce;--soft:#fff1cc;--ok:#97674b;}
+    html:not(.focus-mode) body {background:linear-gradient(145deg,#fff9ed,#fff3d9 52%,#ffedf0);}
+    #nav {background:#fff9ed;} .nav-item.active,.sched-pin.active {background:#ffe1e5;color:#743e50;}
+    .home-page {--panel:#fffaf1;--line:#eadbce;--soft:#fff1cc;}
+    .home-focus-entry,.sched-sticky {background:#fff7e8;color:#554239;border-color:#ead9c5;}
+    .home-focus-entry .focus-link {background:#994f64;} .home-focus-entry small {color:#765e53;}
+    .sched-pin-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;}
+    #page .sched-pin {min-width:0;padding:8px 2px;white-space:nowrap;font-size:clamp(11px,2.8vw,14px);}
+    .todo-quad {min-height:0;padding:12px;} .todo-quad.q-do {background:#ffe9ed;border-color:#ebc4cc;}
+    .todo-quad.q-plan {background:#fff1c8;border-color:#e9d59e;} .todo-quad.q-delegate {background:#ffecdc;border-color:#ebccb6;}
+    .todo-quad.q-later {background:#fcf6e9;border-color:#e5d9bf;} .todo-quad h4 small {color:var(--muted);}
+    .todo-wrap summary,.week-add summary {cursor:pointer;font-weight:700;padding:6px 0;}
+    .todo-body {min-width:0;overflow-wrap:anywhere;} .todo-item {align-items:center;}
+    @media(max-width:600px){.todo-matrix {grid-template-columns:minmax(0,1fr);gap:8px;} .todo-hint{margin-bottom:4px;}}
   </style>
 </head>
 <body>
@@ -3234,133 +3248,67 @@
     <nav id="nav">
       <button class="nav-item active" data-mod="home" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#6ec4b8"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#6ec4b8"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#5ab0a4" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#3a6860"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f4aebc"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">桌面</span>
       </button>
       <button class="nav-item" data-mod="schedule" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#f0b8a8"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#f0b8a8"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#d89888" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#6a4840"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f3cc80"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">日程</span>
       </button>
       <button class="nav-item" data-mod="money" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#a8d8c0"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#a8d8c0"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#88b8a0" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#3a5848"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f8bda0"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">记账</span>
       </button>
       <button class="nav-item" data-mod="shopping" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#e8c8a0"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#e8c8a0"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#c8a880" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#605040"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f4aebc"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">购物</span>
       </button>
       <button class="nav-item" data-mod="health" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#98c8e8"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#98c8e8"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#78a8c8" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#3a5060"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f3cc80"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">健康</span>
       </button>
       <button class="nav-item" data-mod="hobby" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#e8d898"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#e8d898"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#c8b878" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#605838"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f8bda0"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">兴趣</span>
       </button>
       <button class="nav-item" data-mod="study" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#e8a8b0"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#e8a8b0"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#c88890" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#604048"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f4aebc"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">学习</span>
       </button>
       <button class="nav-item" data-mod="work" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#a8c8a0"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#a8c8a0"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#88a880" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#405040"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f3cc80"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">工作</span>
       </button>
       <button class="nav-item" data-mod="lang" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#e8a090"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#e8a090"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#c88070" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#604038"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f8bda0"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">外语</span>
       </button>
       <button class="nav-item" data-mod="xuegong" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#b8c0d0"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#b8c0d0"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#98a0b0" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#404858"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f4aebc"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">学工</span>
       </button>
       <button class="nav-item" data-mod="settings" type="button">
         <span class="fish-ico">
-          <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse cx="17" cy="20" rx="11" ry="7.5" fill="#b0aaa0"/>
-            <path d="M28 20 L37 13 L37 27 Z" fill="#b0aaa0"/>
-            <path d="M10 16 Q6 20 10 24" fill="none" stroke="#908880" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="13" cy="18" r="2" fill="#fff"/>
-            <circle cx="13.5" cy="18" r="1" fill="#484440"/>
-          </svg>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="#926652" stroke-width="1.3" stroke-linejoin="round"><path d="M26 21q10-12 10-5l-1 5q4 10-7 4z" fill="#ffdda7"/><path d="M14 13q2-8 7-5l2 6" fill="#ffc8c8"/><ellipse cx="17" cy="21" rx="13" ry="10" fill="#f3cc80"/></g><ellipse cx="9" cy="23" rx="3" ry="1.7" fill="#e991a1"/><circle cx="11" cy="18" r="2.3" fill="#513b38"/><circle cx="10.4" cy="17.3" r=".8" fill="white"/><path d="M12 23q2 3 4 0m4-2q6-4 4 2" fill="none" stroke="#925950" stroke-linecap="round"/></svg>
         </span>
         <span class="label">设置</span>
       </button>
@@ -8923,12 +8871,11 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
     var open = draft && draft.key === key;
     var html = '<span class="plan-sync-actions">' +
       '<button type="button" class="btn-ghost" onclick="event.stopPropagation();App.beginPlanSync(\'week\',\'' + key + '\')">→周计划</button>' +
-      '<button type="button" class="btn-ghost" onclick="event.stopPropagation();App.beginPlanSync(\'day\',\'' + key + '\')">→日计划</button>' +
       '</span>';
     if (!open) return html;
     var isWeek = draft.target === 'week';
     html += '<div class="study-sync-picker plan-sync-picker" onclick="event.stopPropagation()">' +
-      '<span class="study-sync-picker-label">' + (isWeek ? '加入周计划' : '加入日计划') + '</span>' +
+      '<span class="study-sync-picker-label">' + (isWeek ? '加入周计划' : '加入周计划') + '</span>' +
       '<input id="plan-sync-date" class="input" type="date" value="' + esc(draft.date || todayStr()) + '">' +
       (isWeek
         ? '<select id="plan-sync-slot" class="input">' +
@@ -9936,33 +9883,19 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
       '<button type="button" class="card clickable agg-card" onclick="App.navigate(\'study\')">' +
       '<h3>今日学习</h3><div class="agg-body"><p>待办 ' + studyLeft + ' · 课程 ' +
       ((state.study && state.study.courses) || []).length + '</p></div></button></div>' +
-      '<section class="home-todos"><h3>待办列表</h3>' + renderSchedTodos(true) + '</section></div>';
+      '<section class="home-todos"><h3>to do</h3>' + renderSchedTodos(true) + '</section></div>';
   }
 
   function renderSchedule() {
-    var tab = state._schedTab || 'month';
-    var pinTabs = [
-      { id: 'month', label: '月计划' },
-      { id: 'week', label: '周计划' },
-      { id: 'day', label: '日计划' }
-    ];
-    var moreTabs = [
-      { id: 'classes', label: '循环日常' },
-      { id: 'todos', label: '待办' }
-    ];
-    var pinHtml = pinTabs.map(function (t) {
-      return '<button type="button" class="sched-pin' + (tab === t.id ? ' active' : '') + '" onclick="App.setSchedTab(\'' + t.id + '\')">' + t.label + '</button>';
-    }).join('');
-    if (tab === 'day') {
-      pinHtml += '<button type="button" class="btn sched-today-btn" onclick="App.goSchedToday()">回到今天</button>';
-    }
-    var moreHtml = moreTabs.map(function (t) {
-      return '<button type="button" class="tab' + (tab === t.id ? ' active' : '') + '" onclick="App.setSchedTab(\'' + t.id + '\')">' + t.label + '</button>';
+    var tab = state._schedTab === 'day' ? 'week' : state._schedTab || 'month';
+    var tabs = [['month','月计划'], ['week','周计划'], ['todos','to do'], ['classes','循环日常']];
+    var pinHtml = tabs.map(function (entry) {
+      return '<button type="button" class="sched-pin' + (tab === entry[0] ? ' active' : '') +
+        '" aria-pressed="' + (tab === entry[0]) + '" onclick="App.setSchedTab(\'' + entry[0] + '\')">' + entry[1] + '</button>';
     }).join('');
     var body = '';
     if (tab === 'month') body = renderSchedMonth();
     else if (tab === 'week') body = renderSchedWeek();
-    else if (tab === 'day') body = renderSchedDay();
     else if (tab === 'classes') body = renderSchedClasses();
     else body = renderSchedTodos();
     document.getElementById('page').innerHTML =
@@ -9970,9 +9903,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
       '<div class="sched-sticky">' +
       '<h2>日程</h2>' +
       '<div class="sched-pin-row">' + pinHtml + '</div>' +
-      '<div class="tabs sched-more-tabs">' + moreHtml + '</div>' +
       '</div>' + body + '</div>';
-    if (tab === 'day') { wireDayTimeline(); if (dayViewMode === 'timeline') scrollDayTimelineToFocus(); }
   }
 
   var dayViewMode = 'timeline';
@@ -10225,6 +10156,37 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
     return h - ((h - 6) % 2);
   }
 
+  function renderTypeManager() {
+    var types = normalizeDayTypes(state.schedule.dayTypes);
+    var typeList = types.map(function (t) {
+      var locked = t.name === '课程';
+      return '<span class="day-type-tag" style="background:' + softBg(t.color) + ';color:' + t.color + ';border:1px solid ' + t.color + '">' +
+        '<span class="day-type-dot" style="background:' + t.color + '"></span>' + esc(t.name) +
+        (locked ? '' : ' <button type="button" class="wk-x" onclick=\'App.removeDayType(' + JSON.stringify(t.name) + ')\'>×</button>') +
+        '</span>';
+    }).join('');
+    return '<details class="day-type-manage"><summary>管理类型与颜色</summary>' +
+      '<span class="wk-lab">事件类型与颜色</span>' +
+      '<div class="form-row day-type-row">' +
+      '<input id="day-type-new" class="input" placeholder="新类型名称">' +
+      '<div class="color-pick" id="day-color-pick">' +
+      '<button type="button" class="color-pick-btn" onclick="App.toggleColorPick()">' +
+      '<span class="color-preview" id="day-color-preview" style="background:' + selectedTypeColor() + '"></span>' +
+      '<span class="color-pick-name" id="day-color-name">' + esc(selectedTypeColorName()) + '</span>' +
+      '<span class="color-pick-caret">▾</span></button>' +
+      '<div class="color-pick-menu" id="day-color-menu" hidden>' +
+      MORANDI_PALETTE.map(function (c) {
+        var on = selectedTypeColor().toLowerCase() === c.hex.toLowerCase();
+        return '<button type="button" class="color-pick-item' + (on ? ' on' : '') + '" onclick="App.pickTypeColor(\'' + c.hex + '\')">' +
+          '<span class="color-preview" style="background:' + c.hex + '"></span>' +
+          '<span>' + esc(c.name) + '</span></button>';
+      }).join('') + '</div>' +
+      '<input type="hidden" id="day-type-color" value="' + selectedTypeColor() + '">' +
+      '</div>' +
+      '<button type="button" class="btn-ghost" onclick="App.addDayType()">添加类型</button></div>' +
+      '<div class="day-type-list">' + typeList + '</div></details>';
+  }
+
   function renderSchedWeek() {
     ensureSchedule(state);
     var weekKey = state._weekKey || mondayOf(todayStr());
@@ -10320,7 +10282,6 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
     if (hiddenNow) tipBits.push('已隐藏今天以前 ' + hiddenNow + ' 天');
     if (includedPast && futureOrToday.length) tipBits.push('已展开已过 ' + includedPast + ' 天');
     tipBits.push('当前 ' + dates.length + ' 天（' + rangeLabel + '）');
-    tipBits.push('与日计划数据互通');
 
     return '<div class="week-wrap">' +
       '<div class="cal-toolbar week-toolbar">' +
@@ -10334,8 +10295,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
       '<table class="week-table" style="min-width:' + (120 + dates.length * 100) + 'px"><thead><tr>' + head + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
 
       '<section class="card week-add">' +
-      '<h3>添加计划（同步到日计划）</h3>' +
-      '<p class="muted month-hint">类型与紧急程度与日计划一致，一处添加两处可见。</p>' +
+      '<h3>添加周计划</h3>' +
       '<div class="form-row">' +
       '<select id="wp-date" class="input">' + dates.map(function (ds) {
         var d = new Date(ds.split('-')[0], +ds.split('-')[1] - 1, +ds.split('-')[2]);
@@ -10347,7 +10307,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
       '<select id="wp-urgency" class="input">' +
       '<option value="normal">普通</option><option value="urgent">紧急</option></select>' +
       '<input id="wp-title" class="input" placeholder="计划内容">' +
-      '<button type="button" class="btn" onclick="App.addWeekPlan()">添加计划</button></div></section>' +
+      '<button type="button" class="btn" onclick="App.addWeekPlan()">添加计划</button></div>' + renderTypeManager() + '</section>' +
 
       '<section class="card week-reflect-view">' +
       '<h3>本周目标与总结</h3>' +
@@ -10580,13 +10540,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
       return '<option value="' + esc(t.name) + '">' + esc(t.name) + '</option>';
     }).join('') + '<option value="课程">课程</option>';
 
-    var typeList = types.map(function (t) {
-      var locked = t.name === '课程';
-      return '<span class="day-type-tag" style="background:' + softBg(t.color) + ';color:' + t.color + ';border:1px solid ' + t.color + '">' +
-        '<span class="day-type-dot" style="background:' + t.color + '"></span>' + esc(t.name) +
-        (locked ? '' : ' <button type="button" class="wk-x" onclick=\'App.removeDayType(' + JSON.stringify(t.name) + ')\'>×</button>') +
-        '</span>';
-    }).join('');
+
 
     var urgentList = dayEvents.filter(function (e) { return e.urgency === 'urgent'; })
       .sort(function (a, b) { return (a.time || '').localeCompare(b.time || ''); });
@@ -10644,26 +10598,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
       '<option value="normal">普通（虚线）</option><option value="urgent">紧急（实线）</option></select>' +
       '<input id="day-note" class="input" placeholder="备注（可选）">' +
       '<button type="button" class="btn" onclick="App.addDayItem()">添加</button></div>' +
-      '<details class="day-type-manage"><summary>管理类型与颜色</summary>' +
-      '<span class="wk-lab">事件类型与颜色</span>' +
-      '<div class="form-row day-type-row">' +
-      '<input id="day-type-new" class="input" placeholder="新类型名称">' +
-      '<div class="color-pick" id="day-color-pick">' +
-      '<button type="button" class="color-pick-btn" onclick="App.toggleColorPick()">' +
-      '<span class="color-preview" id="day-color-preview" style="background:' + selectedTypeColor() + '"></span>' +
-      '<span class="color-pick-name" id="day-color-name">' + esc(selectedTypeColorName()) + '</span>' +
-      '<span class="color-pick-caret">▾</span></button>' +
-      '<div class="color-pick-menu" id="day-color-menu" hidden>' +
-      MORANDI_PALETTE.map(function (c) {
-        var on = selectedTypeColor().toLowerCase() === c.hex.toLowerCase();
-        return '<button type="button" class="color-pick-item' + (on ? ' on' : '') + '" onclick="App.pickTypeColor(\'' + c.hex + '\')">' +
-          '<span class="color-preview" style="background:' + c.hex + '"></span>' +
-          '<span>' + esc(c.name) + '</span></button>';
-      }).join('') + '</div>' +
-      '<input type="hidden" id="day-type-color" value="' + selectedTypeColor() + '">' +
-      '</div>' +
-      '<button type="button" class="btn-ghost" onclick="App.addDayType()">添加类型</button></div>' +
-      '<div class="day-type-list">' + typeList + '</div></details></details>' +
+      renderTypeManager() + '</details>' +
 
       '<section class="card day-urgency">' +
       '<h3>按紧急程度</h3>' +
@@ -10697,12 +10632,12 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
         ' <span class="muted">· ' + esc(range) + '</span>' +
         (c.start ? ' <span class="muted">→ ' + SLOT_LABELS[slotFromTime(c.start)] + '</span>' : '') +
         ' <button type="button" class="btn-ghost" onclick="App.delClass(\'' + c.id + '\')">移除</button></div>';
-    }).join('') || '<p class="empty scrap-empty">还没有循环日常，添加后会显示在周计划与日计划中</p>';
+    }).join('') || '<p class="empty scrap-empty">还没有循环日常，添加后会显示在周计划中</p>';
 
     return '<div class="classes-wrap">' +
       '<section class="card">' +
       '<h3>添加循环日常</h3>' +
-      '<p class="muted month-hint">设置循环方式与起止日期后，周计划 / 日计划会在有效期内自动展示，无需重复填写。</p>' +
+      '<p class="muted month-hint">设置循环方式与起止日期后，周计划会在有效期内自动展示，无需重复填写。</p>' +
       '<div class="form-row">' +
       '<input id="cls-title" class="input" placeholder="名称，如早读 / 跑步">' +
       '<select id="cls-mode" class="input" title="循环方式">' +
@@ -10741,7 +10676,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
           '<small class="muted">' + esc(t.date || '') + '</small></div>' +
           '<button type="button" class="btn-ghost wk-clear" onclick="App.delTodo(\'' + t.id + '\')">清除</button></div>';
       }).join('') || '<p class="muted wk-view-empty">暂无</p>';
-      return '<div class="todo-quad ' + cls + '"><h4>' + title + '</h4><p class="muted todo-hint">' + hint + '</p><div class="todo-quad-list">' + body + '</div></div>';
+      return '<div class="todo-quad ' + cls + '"><h4>' + title + ' <small>· ' + list.length + '</small></h4><p class="muted todo-hint">' + hint + '</p><div class="todo-quad-list">' + body + '</div></div>';
     }
 
     var q1 = open.filter(function (t) { return t.important && t.urgent; });
@@ -10758,8 +10693,8 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
     }).join('') || '<p class="muted wk-view-empty">暂无已完成</p>';
 
     return '<div class="todo-wrap">' +
-      (homeOnly ? '' : '<section class="card">' +
-      '<h3>添加待办</h3>' +
+      (homeOnly ? '' : '<details class="card todo-compose">' +
+      '<summary>添加 to do</summary>' +
       '<div class="form-row">' +
       '<input id="todo-text" class="input" placeholder="待办内容">' +
       '<input id="todo-date" class="input" type="date" value="' + todayStr() + '">' +
@@ -10767,14 +10702,14 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
       '<option value="1">重要</option><option value="0">不重要</option></select>' +
       '<select id="todo-urgent" class="input">' +
       '<option value="1">紧急</option><option value="0" selected>不紧急</option></select>' +
-      '<button type="button" class="btn" onclick="App.addTodo()">添加</button></div></section>') +
+      '<button type="button" class="btn" onclick="App.addTodo()">添加</button></div></details>') +
       '<div class="todo-matrix">' +
       quad(q1, '重要 · 紧急', '立刻做', 'q-do') +
       quad(q2, '重要 · 不紧急', '计划做', 'q-plan') +
       quad(q3, '不重要 · 紧急', '委托 / 尽快处理', 'q-delegate') +
       quad(q4, '不重要 · 不紧急', '可延后', 'q-later') +
       '</div>' +
-      '<section class="card todo-done-box"><h3>已完成</h3><div class="todo-quad-list">' + doneList + '</div></section></div>';
+      '<details class="card todo-done-box"><summary>已完成 · ' + done.length + '</summary><div class="todo-quad-list">' + doneList + '</div></details></div>';
   }
 
   function parseClassesImport(text) {
@@ -13062,7 +12997,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
         urgency: urgency,
         note: ''
       });
-      save(); render(); flash('已添加，日计划同步可见 ✓');
+      save(); render(); flash('周计划已添加 ✓');
     },
     delWeekPlan: function (id) {
       App.delEvent(id);
@@ -13198,7 +13133,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
       });
       state._planSync = null;
       save(); render();
-      flash(draft.target === 'week' ? '已加入周计划 ✓' : '已加入日计划 ✓');
+      flash(draft.target === 'week' ? '已加入周计划 ✓' : '已加入周计划 ✓');
     },
     addRecord: function () {
       var amt = parseFloat(document.getElementById('rec-amt').value) || 0;
