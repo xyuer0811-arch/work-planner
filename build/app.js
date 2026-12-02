@@ -49,7 +49,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
     xuegong: ['学工', '宣传', '文体', '旅游系', 'sop']
   };
 
-  var PIE_COLORS = ['#7aada0', '#e8a87c', '#85cdca', '#c38d9e', '#41b3a3', '#e27d60', '#659dbd', '#f7b733', '#fc4a1a', '#6b5b95'];
+  var PIE_COLORS = ['#ad7a8d', '#e8a87c', '#cd859f', '#c38d9e', '#b3416b', '#e27d60', '#659dbd', '#f7b733', '#fc4a1a', '#6b5b95'];
 
   var DAILY_QUOTES = [
     '慢慢来，也比较快呀',
@@ -121,11 +121,11 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
       schedule: {
         events: [], todos: [], classes: [], weekPlans: [], weeks: {},
         dayTypes: [
-          { name: '课程', color: '#7aada0' },
+          { name: '课程', color: '#ad7a8d' },
           { name: '学习', color: '#659dbd' },
           { name: '工作', color: '#e8a090' },
           { name: '生活', color: '#c4a574' },
-          { name: '运动', color: '#7EB8A8' },
+          { name: '运动', color: '#b87e93' },
           { name: '其他', color: '#9a958c' }
         ]
       },
@@ -643,9 +643,9 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
 
   function renderHobbyTankFish(count) {
     var colors = [
-      '#5f9e8e', '#e8a87c', '#6a9fc2', '#d4a5c0', '#c4b06a',
-      '#7aada0', '#e27d60', '#8e9cc9', '#b8a07a', '#5eb0a8',
-      '#d4b5a8', '#7eb8a8', '#c98a9a', '#85a88a', '#c9a070'
+      '#9e5f76', '#e8a87c', '#6a9fc2', '#d4a5c0', '#c4b06a',
+      '#ad7a8d', '#e27d60', '#8e9cc9', '#b8a07a', '#b05e7c',
+      '#d4b5a8', '#b87e93', '#c98a9a', '#a88592', '#c9a070'
     ];
     var maxShow = 16;
     var n = Math.min(count, maxShow);
@@ -671,7 +671,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
         '<path d="M27 14 L37 7.5 L37 20.5 Z" fill="' + c + '"/>' +
         '<path d="M27 14 L35 14 L37 7.5 Z" fill="' + c2 + '" opacity="0.45"/>' +
         '<circle cx="12" cy="12.2" r="1.7" fill="#fff"/>' +
-        '<circle cx="12.6" cy="12.2" r="0.85" fill="#3d4a45"/>' +
+        '<circle cx="12.6" cy="12.2" r="0.85" fill="#4e3941"/>' +
         '<path d="M8 16 Q11 19 15 17" fill="none" stroke="' + c2 + '" stroke-width="1" opacity="0.5"/>' +
         '</svg></span></span>';
     }
@@ -2214,39 +2214,39 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
   var SLOT_ORDER = ['am', 'noon', 'pm'];
 
   var DEFAULT_DAY_TYPES = [
-    { name: '课程', color: '#A8C5B8' },
+    { name: '课程', color: '#e6aac2' },
     { name: '学习', color: '#A3B8C8' },
     { name: '工作', color: '#D4B5A8' },
     { name: '生活', color: '#C9B896' },
-    { name: '运动', color: '#7EB8A8' },
+    { name: '运动', color: '#b87e93' },
     { name: '其他', color: '#B5B0A8' }
   ];
 
   var MORANDI_PALETTE = [
-    { hex: '#A8C5B8', name: '豆青' },
+    { hex: '#e6aac2', name: '樱粉' },
     { hex: '#A3B8C8', name: '雾蓝' },
     { hex: '#D4B5A8', name: '藕粉' },
     { hex: '#C9B896', name: '浅卡其' },
     { hex: '#C4A8B8', name: '淡紫灰' },
     { hex: '#B8B5C9', name: '雾紫' },
-    { hex: '#B5C9A8', name: '抹茶' },
+    { hex: '#f4bfd1', name: '草莓奶霜' },
     { hex: '#C8C3A3', name: '沙色' },
     { hex: '#D4A8A8', name: '豆沙' },
-    { hex: '#A8C4C4', name: '青灰' },
+    { hex: '#c599ae', name: '烟粉' },
     { hex: '#C9B8A8', name: '奶茶' },
     { hex: '#B5A8C4', name: '藕紫' },
-    { hex: '#A8B8A3', name: '鼠尾草' },
-    { hex: '#C4C8B5', name: '亚麻' },
+    { hex: '#bf829e', name: '莓果粉' },
+    { hex: '#e5c4cf', name: '淡蔷薇' },
     { hex: '#D4C4A8', name: '香槟' },
     { hex: '#A8B5C4', name: '烟灰蓝' },
     { hex: '#C8A8B5', name: '玫瑰灰' },
     { hex: '#B8C4C8', name: '浅天蓝' },
     { hex: '#C4B5A3', name: '燕麦' },
-    { hex: '#A3C4B8', name: '薄荷绿' },
+    { hex: '#f1a6c4', name: '桃花粉' },
     { hex: '#B8A8A3', name: '暖灰' },
     { hex: '#C8B5C4', name: '丁香' },
     { hex: '#A8A3B5', name: '蓝灰紫' },
-    { hex: '#B5C4A8', name: '嫩芽' }
+    { hex: '#db9bb2', name: '玫瑰粉' }
   ];
 
   function selectedTypeColor() {
@@ -2265,17 +2265,19 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
     return MORANDI_PALETTE[0].name;
   }
 
+  var previousGreenColors = {"#7aada0": "#ad7a8d", "#85cdca": "#cd859f", "#41b3a3": "#b3416b", "#7eb8a8": "#b87e93", "#5f9e8e": "#9e5f76", "#5eb0a8": "#b05e7c", "#85a88a": "#a88592", "#3d4a45": "#4e3941", "#a8c5b8": "#e6aac2", "#b5c9a8": "#f4bfd1", "#a8c4c4": "#c599ae", "#a8b8a3": "#bf829e", "#c4c8b5": "#e5c4cf", "#a3c4b8": "#f1a6c4", "#b5c4a8": "#db9bb2"};
+
   function normalizeDayTypes(list) {
     var out = [];
     var seen = {};
     (Array.isArray(list) ? list : []).forEach(function (t) {
       var name = '';
-      var color = '#7aada0';
+      var color = '#ad7a8d';
       if (typeof t === 'string') {
         name = t.trim();
       } else if (t && typeof t === 'object') {
         name = String(t.name || '').trim();
-        color = t.color || color;
+        color = previousGreenColors[String(t.color).toLowerCase()] || t.color || color;
       }
       if (!name || seen[name]) return;
       seen[name] = 1;
@@ -2285,8 +2287,8 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
       out = DEFAULT_DAY_TYPES.map(function (t) { return { name: t.name, color: t.color }; });
       seen = { '课程': 1 };
     }
-    if (!seen['课程']) out.unshift({ name: '课程', color: '#A8C5B8' });
-    if (!seen['运动']) out.push({ name: '运动', color: '#7EB8A8' });
+    if (!seen['课程']) out.unshift({ name: '课程', color: '#e6aac2' });
+    if (!seen['运动']) out.push({ name: '运动', color: '#b87e93' });
     if (!seen['学工']) out.push({ name: '学工', color: '#98A8B8' });
     return out;
   }
@@ -2296,12 +2298,12 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
     for (var i = 0; i < types.length; i++) {
       if (types[i].name === name) return types[i].color;
     }
-    if (name === '课程') return '#A8C5B8';
+    if (name === '课程') return '#e6aac2';
     return '#B5B0A8';
   }
 
   function softBg(hex, alpha) {
-    var h = String(hex || '#7aada0').replace('#', '');
+    var h = String(hex || '#ad7a8d').replace('#', '');
     if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
     var r = parseInt(h.slice(0, 2), 16) || 122;
     var g = parseInt(h.slice(2, 4), 16) || 173;
@@ -3048,7 +3050,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
     };
 
     // grid
-    ctx.strokeStyle = 'rgba(122,173,160,0.18)';
+    ctx.strokeStyle = 'rgba(173, 122, 141,0.18)';
     ctx.lineWidth = 1;
     var ticks = 4;
     for (var t = 0; t <= ticks; t++) {
@@ -3074,7 +3076,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
     ctx.lineTo(xAt(n - 1), padT + plotH);
     ctx.lineTo(xAt(0), padT + plotH);
     ctx.closePath();
-    ctx.fillStyle = 'rgba(126,184,168,0.18)';
+    ctx.fillStyle = 'rgba(184, 126, 147,0.18)';
     ctx.fill();
 
     // line
@@ -3084,7 +3086,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     });
-    ctx.strokeStyle = '#5f9e8e';
+    ctx.strokeStyle = '#9e5f76';
     ctx.lineWidth = 2.5;
     ctx.lineJoin = 'round';
     ctx.stroke();
@@ -3096,7 +3098,7 @@ var WORDS = (typeof IELTS_WORDS !== 'undefined' ? IELTS_WORDS : window.IELTS_WOR
       ctx.arc(x, y, 4, 0, Math.PI * 2);
       ctx.fillStyle = '#fff';
       ctx.fill();
-      ctx.strokeStyle = '#5f9e8e';
+      ctx.strokeStyle = '#9e5f76';
       ctx.lineWidth = 2;
       ctx.stroke();
       ctx.fillStyle = '#4a4540';
